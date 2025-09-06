@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Desk - Personal Finance Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>💰 Budget Desk</h1>
+            <p class="subtitle">Give Every Dollar a Job</p>
+        </header>
+
+        <!-- Summary Dashboard -->
+        <section class="dashboard">
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <h3>Total Income</h3>
+                    <span class="metric-value" id="totalIncome">$0.00</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Budgeted</h3>
+                    <span class="metric-value" id="totalBudgeted">$0.00</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Spent</h3>
+                    <span class="metric-value" id="totalSpent">$0.00</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Available</h3>
+                    <span class="metric-value" id="totalAvailable">$0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-grid">
+                <!-- Add Income -->
+                <div class="input-card">
+                    <h3>Add Income</h3>
+                    <div class="input-group">
+                        <input type="number" id="incomeAmount" placeholder="Amount" step="0.01" min="0">
+                        <input type="text" id="incomeSource" placeholder="Source (e.g., Salary)">
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" onclick="addIncome()">Add Income</button>
+                            <button class="btn btn-secondary" onclick="resetIncome()">Reset Income</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Category -->
+                <div class="input-card">
+                    <h3>Add Category</h3>
+                    <div class="input-group">
+                        <input type="text" id="categoryName" placeholder="Category Name">
+                        <button class="btn btn-primary" onclick="addCategory()">Add Category</button>
+                    </div>
+                </div>
+
+                <!-- Add Expense -->
+                <div class="input-card">
+                    <h3>Add Expense</h3>
+                    <div class="input-group">
+                        <select id="expenseCategory">
+                            <option value="">Select Category</option>
+                        </select>
+                        <input type="number" id="expenseAmount" placeholder="Amount" step="0.01" min="0">
+                        <input type="text" id="expenseDescription" placeholder="Description">
+                        <button class="btn btn-primary" onclick="addExpense()">Add Expense</button>
+                    </div>
+                </div>
+
+                <!-- Move Money -->
+                <div class="input-card">
+                    <h3>Move Money</h3>
+                    <div class="input-group">
+                        <select id="fromCategory">
+                            <option value="">From Category</option>
+                        </select>
+                        <select id="toCategory">
+                            <option value="">To Category</option>
+                        </select>
+                        <input type="number" id="moveAmount" placeholder="Amount" step="0.01" min="0">
+                        <button class="btn btn-secondary" onclick="moveMoney()">Move Money</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Table -->
+        <section class="budget-section">
+            <h2>Budget Overview</h2>
+            <div class="table-container">
+                <table class="budget-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Budgeted</th>
+                            <th>Spent</th>
+                            <th>Available</th>
+                            <th>Budget & Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="budgetTableBody">
+                        <!-- Budget rows will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Aged Money Section -->
+        <section class="aged-money-section">
+            <h2>💰 Aged Money</h2>
+            <div class="aged-money-card">
+                <p>This feature encourages you to spend last month's income by showing how "old" your money is.</p>
+                <div class="aged-money-display">
+                    <div class="money-age">
+                        <span class="age-label">Average Age of Money:</span>
+                        <span class="age-value" id="averageAge">0 days</span>
+                    </div>
+                    <div class="money-breakdown">
+                        <div class="breakdown-item">
+                            <span>This Month's Income:</span>
+                            <span id="thisMonthIncome">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Last Month's Income:</span>
+                            <span id="lastMonthIncome">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="transactions-section">
+            <h2>Recent Transactions</h2>
+            <div class="transactions-container" id="transactionsContainer">
+                <p class="no-transactions">No transactions yet. Add some income or expenses to get started!</p>
+            </div>
+        </section>
+
+        <!-- Reset Settings -->
+        <section class="reset-section">
+            <h2>⚙️ Settings & Reset</h2>
+            <div class="reset-card">
+                <div class="reset-options">
+                    <div class="reset-option">
+                        <h3>Reset Income Only</h3>
+                        <p>Clear all income data but keep categories and expenses</p>
+                        <button class="btn btn-secondary" onclick="resetIncome()">Reset Income</button>
+                    </div>
+                    
+                    <div class="reset-option">
+                        <h3>Reset Categories Only</h3>
+                        <p>Remove all custom categories but keep income and expenses</p>
+                        <button class="btn btn-secondary" onclick="resetCategories()">Reset Categories</button>
+                    </div>
+                    
+                    <div class="reset-option">
+                        <h3>Reset Expenses Only</h3>
+                        <p>Clear all expense records but keep income and categories</p>
+                        <button class="btn btn-secondary" onclick="resetExpenses()">Reset Expenses</button>
+                    </div>
+                    
+                    <div class="reset-option danger-option">
+                        <h3>🚨 Reset Everything</h3>
+                        <p>Clear all data and start completely fresh (cannot be undone)</p>
+                        <button class="btn btn-danger" onclick="resetEverything()">Reset Everything</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 Budget Desk | Built by <span class="author-name">Abrar Zawaf Khan</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
